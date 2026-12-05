@@ -8,7 +8,7 @@ pages:
     - mkdir -p public
     # (the entry points of the old site; 404.html answers every other address)
     - for page in index.html 404.html lab/index.html tree/index.html repl/index.html retro/notebooks/index.html retro/tree/index.html; do
-        mkdir -p "public/$(dirname "$page")" && cp pages/redirect.html "public/$page";
+        mkdir -p "public/$(dirname "$page")" && cp .gitlab/pages-redirect.html "public/$page";
       done
   artifacts:
     paths:

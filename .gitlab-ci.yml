@@ -1,17 +1,17 @@
+# The tutorials run in the browser (JupyterLite) on the site that is built in
+# https://gitlab.gwdg.de/ngsuite/ngsxlite. This project used to build such a site itself;
+# its pages only forward the old addresses to the new site.
 pages:
   stage: deploy
-
-  image:
-    name: python:3.11
-    entrypoint: [""]
-     
+  image: busybox
   script:
-    - python -m pip install -r requirements.txt
-    - mkdir public
-    - jupyter lite build --pyodide https://ngsuite.pages.gwdg.de/ngsx-pyodide/ngsx_pyodide.tar.bz2 --contents . --output-dir public
-      
+    - mkdir -p public
+    # (the entry points of the old site; 404.html answers every other address)
+    - for page in index.html 404.html lab/index.html tree/index.html repl/index.html retro/notebooks/index.html retro/tree/index.html; do
+        mkdir -p "public/$(dirname "$page")" && cp pages/redirect.html "public/$page";
+      done
   artifacts:
     paths:
       - public
-#  when: manual 
-  needs: []  
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

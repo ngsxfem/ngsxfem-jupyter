@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ngsxfem tutorials in JupyterLite</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // The JupyterLite site with the tutorials has moved (it is built in
+      // https://gitlab.gwdg.de/ngsuite/ngsxlite): forward to it, to the notebook that was
+      // asked for (?path=cutfem.ipynb) if the new site has it, to the overview otherwise.
+      var site = "https://ngsuite.pages.gwdg.de/ngsxlite/";
+      var overview = "ngsxfem/tutorials.ipynb";
+      function go(path) {
+        window.location.replace(site + "lab/index.html?path=" + encodeURIComponent(path).replace(/%2F/g, "/"));
+      }
+      var asked = new URLSearchParams(window.location.search).get("path");
+      if (asked && /^[\w.\/-]+\.ipynb$/.test(asked) && asked.indexOf("..") < 0) {
+        var path = "ngsxfem/" + asked.replace(/^\/+/, "");
+        fetch(site + "files/" + path, { method: "HEAD" })
+          .then(function (response) { go(response.ok ? path : overview); })
+          .catch(function () { go(overview); });
+      } else {
+        go(overview);
+      }
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=https://ngsuite.pages.gwdg.de/ngsxlite/lab/index.html?path=ngsxfem/tutorials.ipynb" />
+    </noscript>
+  </head>
+  <body>
+    <p>
+      The <code>ngsxfem</code> tutorials in JupyterLite have moved to
+      <a href="https://ngsuite.pages.gwdg.de/ngsxlite/lab/index.html?path=ngsxfem/tutorials.ipynb">
+        https://ngsuite.pages.gwdg.de/ngsxlite</a>.
+    </p>
+  </body>
+</html>
